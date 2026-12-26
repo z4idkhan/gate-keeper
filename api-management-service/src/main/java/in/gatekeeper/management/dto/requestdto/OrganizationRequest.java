@@ -16,7 +16,6 @@ public class OrganizationRequest {
 
     @NotBlank
     @Size(max = 100)
-    @Pattern(regexp = "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-            message = "slug must contain lowercase letters, numbers and single hyphens")
+    @Pattern(regexp = "^[a-z0-9]+(?:-[a-z0-9]+)*$", message = "slug must contain lowercase letters, numbers and single hyphens")
     private String slug;
 }

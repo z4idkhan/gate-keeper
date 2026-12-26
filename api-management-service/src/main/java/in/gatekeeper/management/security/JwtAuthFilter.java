@@ -69,7 +69,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 }
             }
 
-        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException e) {
+        } catch (Exception e) {
+            logger.error("JWT auth failed", e);
             SecurityContextHolder.clearContext();
         }
 
