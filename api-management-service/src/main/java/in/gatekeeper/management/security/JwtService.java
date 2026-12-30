@@ -45,7 +45,7 @@ public class JwtService {
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSignInKey())
-                .claim("role",managementUser.getRole())
+                .claim("role", managementUser.getRole().getName())
                 .compact();
     }
 

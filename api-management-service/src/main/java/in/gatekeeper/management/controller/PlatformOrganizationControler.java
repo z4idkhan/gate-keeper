@@ -2,7 +2,9 @@ package in.gatekeeper.management.controller;
 
 import in.gatekeeper.management.dto.requestdto.OrganizationRequest;
 import in.gatekeeper.management.dto.requestdto.OrganizationStatusRequest;
+import in.gatekeeper.management.dto.requestdto.TenantAdminRequest;
 import in.gatekeeper.management.dto.responsedto.OrganizationResponse;
+import in.gatekeeper.management.dto.responsedto.TenantAdminResponse;
 import in.gatekeeper.management.service.OrganizationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,9 +19,10 @@ import java.util.List;
 public class PlatformOrganizationControler {
     private final OrganizationService organizationService;
 
-    //  Organization Admin CRUD operation
+//  Organization Admin CRUD operation
+
     @GetMapping
-    public ResponseEntity <List<OrganizationResponse>> findAll(){
+    public ResponseEntity<List<OrganizationResponse>> findAll() {
         return ResponseEntity.ok(organizationService.findAll());
     }
 
@@ -52,4 +55,47 @@ public class PlatformOrganizationControler {
         return ResponseEntity.noContent().build();
     }
 
+
+// Tenant Admin CRUD operation
+
+    @PostMapping("/{organizationId}/tenant-admin")
+    public ResponseEntity<TenantAdminResponse> createTenantAdmin(
+            @PathVariable Long organizationId,
+            @Valid @RequestBody TenantAdminRequest request) {
+
+        return ResponseEntity.status(201)
+                .body(organizationService.createTenantAdmin(organizationId, request));
+    }
+
+    @GetMapping("/{organizationId}/tenant-admin")
+    public ResponseEntity<TenantAdminResponse> findTenantAdmin(
+            @PathVariable Long organizationId) {
+
+        return ResponseEntity.ok(
+                organizationService.findTenantAdmin(organizationId));
+    }
+
+    @PutMapping("/{organizationId}/tenant-admin")
+    public ResponseEntity<TenantAdminResponse> updateTenantAdmin(
+            @PathVariable Long organizationId,
+            @Valid @RequestBody TenantAdminRequest request) {
+
+        return ResponseEntity.ok(
+                organizationService.updateTenantAdmin(organizationId, request));
+    }
+
+    @DeleteMapping("/{organizationId}/tenant-admin")
+    public ResponseEntity<Void> deleteTenantAdmin(@PathVariable Long organizationId) {
+        organizationService.deleteTenantAdmin(organizationId);
+        return ResponseEntity.noContent().build();
+    }
+
 }
+
+
+
+
+
+
+
+

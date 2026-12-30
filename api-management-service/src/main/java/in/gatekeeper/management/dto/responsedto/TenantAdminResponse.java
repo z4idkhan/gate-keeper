@@ -13,8 +13,12 @@ public class TenantAdminResponse {
     private String username;
     private boolean enabled;
 
-    public static TenantAdminResponse from(ManagementUser user) {
-        return new TenantAdminResponse(user.getId(), user.getOrganization().getId(), user.getUsername(),
-                user.isEnabled());
+    public static TenantAdminResponse from(ManagementUser user){
+        return new TenantAdminResponse(
+                user.getId(),
+                user.getOrganization().getId(),
+                user.getUsername(),
+                user.isEnabled()
+        );
     }
 }
